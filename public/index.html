@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090914"><meta name="description" content="Nishi AI V2 — Premium Bangla AI assistant">
+<title>Nishi AI V2 — Premium</title><link rel="icon" href="/assets/nishi-avatar.svg">
+<link rel="stylesheet" href="/styles.css">
+</head><body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<section class="login-screen" id="loginScreen">
+ <div class="login-card">
+  <img src="/assets/nishi-avatar.svg" alt="Nishi" class="login-avatar">
+  <div class="eyebrow">PRIVATE · PREMIUM AI</div><h1>Welcome to <em>Nishi AI</em></h1>
+  <p>আপনার ব্যক্তিগত AI workspace-এ প্রবেশ করুন</p>
+  <form id="loginForm"><label>Admin username</label><input id="username" autocomplete="username" required value="admin"><label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="আপনার Admin password"><button class="primary wide">Secure Login <span>↗</span></button></form>
+  <div class="login-error" id="loginError"></div><small>শুধু অনুমোদিত Admin-এর জন্য</small>
+ </div>
+</section>
+<div class="app" id="app" hidden>
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-icon">N</div><div><b>NISHI<span>AI</span></b><small>INTELLIGENCE STUDIO V2</small></div><button class="close-side" id="closeSide">×</button></div>
+  <button class="primary new-chat" id="newChat">＋ <span>নতুন চ্যাট</span></button>
+  <div class="section-label">WORKSPACE</div>
+  <button class="nav active" data-tab="chat">◈ <span>AI Assistant</span></button>
+  <button class="nav" data-tab="history">◷ <span>Chat History</span></button>
+  <button class="nav" data-tab="memory">✧ <span>AI Memory</span></button>
+  <div class="side-caption">YOUR CONVERSATIONS</div><div class="chat-list" id="chatList"></div>
+  <div class="side-footer"><div class="user-row"><img src="/assets/nishi-avatar.svg" alt=""><div><b>Nishi AI</b><small><i></i> Premium online</small></div><span class="pro">PRO</span></div><div class="credit">Crafted by <b>Zarif Ayman Siam</b></div><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="top-identity"><img src="/assets/nishi-avatar.svg" alt=""><div><b>Nishi <span class="verified">✦</span> <span class="premium">PREMIUM</span></b><small id="topStatus">Your thoughtful AI assistant</small></div></div><div class="top-actions"><button id="voiceToggle" class="tool-btn" title="Voice mode">◖))</button><button id="clearBtn" class="tool-btn" title="Delete current chat">⌫</button></div></header>
+  <section class="view chat-view" id="chatView">
+   <div class="welcome" id="welcome"><div class="hero"><img src="/assets/nishi-avatar.svg" alt=""></div><div class="eyebrow">A LITTLE MAGIC, A LOT OF INTELLIGENCE</div><h1>কী নিয়ে ভাবছো <em>আজ?</em></h1><p>গল্প, coding, research, পড়াশোনা কিংবা কোনো ফাইল—<br>চলো একসাথে বিশ্লেষণ করি।</p>
+    <div class="suggestions"><button data-prompt="আমাকে আজকের জন্য একটি সুন্দর productivity plan বানিয়ে দাও">✧ <span>Productivity plan</span></button><button data-prompt="একজন coding mentor হিসেবে JavaScript শেখাও">⌘ <span>Coding mentor</span></button><button data-prompt="বর্তমান AI জগতের নতুন খবর Google Search দিয়ে বিশ্লেষণ করো">⌕ <span>Latest AI research</span></button><button data-prompt="আমাকে একটি মজার ধাঁধা দাও">❖ <span>একটা ধাঁধা দাও</span></button></div>
+   </div>
+   <div class="messages" id="messages"></div>
+   <div class="composer-zone"><div class="attachment-preview" id="attachmentPreview" hidden></div><div class="composer">
+    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" hidden>
+    <button class="attach-btn" id="attachBtn" title="Attach image or PDF">＋</button>
+    <textarea id="messageInput" rows="1" maxlength="8000" placeholder="নিশিকে কিছু জিজ্ঞেস করো..."></textarea>
+    <button class="mic-btn" id="micBtn" title="Voice input">🎙</button><button class="send-btn" id="sendBtn" aria-label="Send">➤</button>
+   </div><div class="composer-note">Images & PDF supported · Voice input depends on your browser · AI may make mistakes</div></div>
+  </section>
+  <section class="view memory-view" id="memoryView" hidden><div class="page-head"><div class="eyebrow">PERSONAL CONTEXT</div><h2>তোমার <em>AI Memory</em></h2><p>তুমি নিজে যে তথ্য সংরক্ষণ করবে, নিশি পরের কথোপকথনে তা ব্যবহার করতে পারবে।</p></div><div class="memory-add"><input id="memoryInput" maxlength="500" placeholder="যেমন: আমি JavaScript শিখছি"><button class="primary" id="saveMemory">Save memory</button></div><div id="memoryList" class="memory-list"></div></section>
+  <section class="view history-view" id="historyView" hidden><div class="page-head"><div class="eyebrow">YOUR WORKSPACE</div><h2>Chat <em>History</em></h2><p>আগের কথোপকথনগুলো এখানে পাওয়া যাবে।</p></div><div id="historyList" class="history-list"></div></section>
+ </main>
+</div><div class="toast" id="toast"></div><script src="/app.js"></script>
+</body></html>
