@@ -9,7 +9,7 @@ quotation marks. Save/commit the file, then deploy the repository.
 Example format:
 
 ```js
-export const GEMINI_API_KEY = "PASTE_YOUR_NEW_GEMINI_API_KEY_HERE";
+export const GEMINI_API_KEY = "AQ.Ab8RN6LTxrEi3lqn6rEW4Xc3DZqCFa8H4vJg7y3SKO6Dpi36nw";
 ```
 
 The server reads the key from this file automatically. If the Railway
